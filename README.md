@@ -8,6 +8,23 @@
 >
 > 本项目为个人学习作品，与 LEGO、NINJAGO 及其权利方无关联；相关标志仅用于表达作者的个人喜好。
 
+## 在线试用
+
+👉 https://chris1234james.github.io/assignment-exam-countdown/
+
+打开就能用，不用注册。第一次打开会带几条明确标记的示例数据，点「一键清除示例数据」就能换成你自己的安排。
+
+## 运行方式
+
+- **在线**：直接打开上面的 GitHub Pages 链接。
+- **本地**：下载本仓库后双击 `index.html` 即可（无需安装、无需构建），或用任意静态服务器打开，例如 `python3 -m http.server` 后访问 `http://localhost:8000`。
+
+## 技术说明
+
+- 纯 HTML / CSS / JavaScript 三个文件：`index.html`、`styles.css`、`app.js`，没有构建步骤。
+- 数据保存在访问者自己浏览器的 `localStorage` 里：每位同学的数据只留在自己的浏览器，不上传服务器，互不影响；换设备或清浏览器数据后不会同步。
+- 所有时间按 Asia/Shanghai（北京时间）显示和输入。
+
 ## 它解决什么问题
 
 大学生每天要面对多门课程，不同老师的要求和提交平台各不相同：

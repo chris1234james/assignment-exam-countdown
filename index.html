@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作业考试倒计时看板 · 幻影忍者火焰任务墙</title>
+<meta name="description" content="大学生作业与考试倒计时看板：快速记录课程、要求、提交方式和截止时间，自动按紧急程度倒计时。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-label="最近截止倒计时">
+    <div class="hero-top">
+      <div class="logo-lockup" aria-label="LEGO NINJAGO">
+        <span class="lego-logo">LEGO</span>
+        <span class="ninjago-logo">NINJAGO</span>
+      </div>
+      <div class="hero-subtitle">幻影忍者 · 火焰任务墙</div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-text">
+        <p class="hero-kicker"><span class="flame" aria-hidden="true">🔥</span> <span id="heroKicker">最近截止，先干这个</span> <span id="heroExampleBadge" class="badge badge-example" hidden>示例</span></p>
+        <h1 id="heroTitle">加载中…</h1>
+        <p id="heroMeta" class="hero-meta"></p>
+        <p id="heroCountdown" class="hero-countdown" aria-live="off"></p>
+      </div>
+      <div class="kai-mascot" aria-hidden="true">
+        <svg viewBox="0 0 120 150" role="img" aria-label="凯">
+          <!-- golden katana behind -->
+          <path d="M88 6 L104 2 L96 44 L86 40 Z" fill="#f2b705" stroke="#b97e06" stroke-width="2"/>
+          <rect x="82" y="38" width="10" height="22" rx="3" transform="rotate(18 87 49)" fill="#7a4a12"/>
+          <!-- body -->
+          <path d="M34 92 Q60 78 86 92 L92 140 L28 140 Z" fill="#b3121f"/>
+          <path d="M34 92 Q60 78 86 92 L88 104 Q60 92 32 104 Z" fill="#7d0a14"/>
+          <circle cx="60" cy="118" r="10" fill="#f2b705" stroke="#b97e06" stroke-width="2"/>
+          <path d="M60 110 q6 7 0 14 q-6 -7 0 -14" fill="#d81e26"/>
+          <!-- arms -->
+          <path d="M34 96 q-14 10 -10 30 l14 2 q-2 -16 4 -24 Z" fill="#8f0e18"/>
+          <path d="M86 96 q14 10 10 30 l-14 2 q2 -16 -4 -24 Z" fill="#8f0e18"/>
+          <circle cx="27" cy="130" r="7" fill="#f7c500"/>
+          <circle cx="93" cy="130" r="7" fill="#f7c500"/>
+          <!-- hood -->
+          <path d="M24 58 Q24 16 60 14 Q96 16 96 58 L92 88 Q60 100 28 88 Z" fill="#d81e26"/>
+          <path d="M24 58 Q24 16 60 14 Q96 16 96 58 L94 66 Q60 50 26 66 Z" fill="#a30f1a"/>
+          <path d="M30 34 Q60 22 90 34 L88 44 Q60 34 32 44 Z" fill="#f2b705"/>
+          <!-- face -->
+          <path d="M34 52 Q60 44 86 52 L84 68 Q60 76 36 68 Z" fill="#f7c500"/>
+          <path d="M40 54 l12 3 M80 54 l-12 3" stroke="#22160a" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="48" cy="61" r="3.2" fill="#22160a"/>
+          <path d="M66 61 q6 -3 12 0" stroke="#22160a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- mask -->
+          <path d="M32 70 Q60 80 88 70 L86 88 Q60 98 34 88 Z" fill="#b3121f"/>
+          <path d="M38 78 h44 M42 85 h36" stroke="#7d0a14" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hood-row" id="hoodRow" aria-label="忍者小队"></div>
+
+    <div class="weapons-row" aria-label="黄金武器">
+      <span class="weapons-label">黄金武器</span>
+      <span class="weapon"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 20 L30 4 L36 2 L34 8 L10 22 Z" fill="#f2b705" stroke="#b97e06"/><rect x="2" y="18" width="9" height="4" rx="2" transform="rotate(-32 6 20)" fill="#7a4a12"/></svg>黄金武士刀</span>
+      <span class="weapon"><svg viewBox="0 0 40 24" aria-hidden="true"><rect x="4" y="4" width="13" height="5" rx="2.5" transform="rotate(24 10 6)" fill="#f2b705" stroke="#b97e06"/><rect x="23" y="15" width="13" height="5" rx="2.5" transform="rotate(24 29 17)" fill="#f2b705" stroke="#b97e06"/><path d="M16 8 q6 2 8 8" stroke="#8a8a8a" stroke-width="2" fill="none"/></svg>双截棍</span>
+      <span class="weapon"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M20 1 L23 8 L32 5 L26 11 L34 14 L25 15 L28 23 L21 17 L16 24 L16 15 L7 17 L13 11 L5 7 L14 8 Z" fill="#f2b705" stroke="#b97e06" transform="translate(0,-1) scale(0.95)"/><circle cx="20" cy="12" r="2.6" fill="#7d0a14"/></svg>手里剑</span>
+      <span class="weapon"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M8 22 L26 6" stroke="#7a4a12" stroke-width="3.4" stroke-linecap="round"/><path d="M24 2 Q38 4 36 14 Q30 8 22 8 Z" fill="#f2b705" stroke="#b97e06"/></svg>镰刀</span>
+      <span class="weapon"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 21 L28 7" stroke="#7a4a12" stroke-width="3.2" stroke-linecap="round"/><path d="M27 2 L38 3 L31 11 Z" fill="#f2b705" stroke="#b97e06"/></svg>长矛</span>
+    </div>
+  </section>
+
+  <!-- ===== Example banner ===== -->
+  <section id="exampleBanner" class="example-banner" hidden>
+    <p class="example-title">🥷 以下带「示例」的条目是示例数据</p>
+    <p class="example-text">不是你的真实安排。看懂玩法后一键清掉，换成你自己的作业和考试。你的数据只存在你自己的浏览器里。</p>
+    <button id="clearExamplesBtn" type="button" class="btn btn-dark">一键清除示例数据</button>
+  </section>
+
+  <!-- ===== Quick add ===== -->
+  <section class="card quick-add" aria-label="快速记录作业">
+    <h2><span class="mini-hood" data-hood="red" aria-hidden="true"></span>快速记录作业 · 先接任务，再补细节</h2>
+    <form id="quickForm" class="quick-form">
+      <input id="quickCourse" type="text" placeholder="课程" list="courseList" autocomplete="off" aria-label="课程">
+      <input id="quickTitle" type="text" placeholder="作业名" autocomplete="off" aria-label="作业名" required>
+      <button type="submit" class="btn btn-red">✦ 记下</button>
+    </form>
+    <p id="quickHint" class="hint" hidden></p>
+  </section>
+
+  <!-- ===== Stats ===== -->
+  <section class="stats" aria-label="概览">
+    <div class="stat"><span class="mini-hood" data-hood="black" aria-hidden="true"></span><strong id="statOverdue">0</strong><span>已逾期</span></div>
+    <div class="stat"><span class="mini-hood" data-hood="red" aria-hidden="true"></span><strong id="stat24h">0</strong><span>24 小时内</span></div>
+    <div class="stat"><span class="mini-hood" data-hood="blue" aria-hidden="true"></span><strong id="statWeek">0</strong><span>一周内待办</span></div>
+    <div class="stat"><span class="mini-hood" data-hood="green" aria-hidden="true"></span><strong id="statDone" class="stat-done">0</strong><span>已完成</span></div>
+  </section>
+
+  <!-- ===== Filters ===== -->
+  <section class="filters" aria-label="筛选">
+    <div class="chip-row" id="timeFilters" role="group" aria-label="按时间筛选">
+      <button type="button" class="chip is-active" data-time="all">全部</button>
+      <button type="button" class="chip" data-time="today">今天</button>
+      <button type="button" class="chip" data-time="tomorrow">明天</button>
+      <button type="button" class="chip" data-time="overdue">已逾期</button>
+      <button type="button" class="chip" data-time="done">已完成</button>
+    </div>
+    <div class="chip-row" role="group" aria-label="按类型和课程筛选">
+      <span id="kindFilters" class="chip-group">
+        <button type="button" class="chip is-active" data-kind="all">全部类型</button>
+        <button type="button" class="chip" data-kind="homework">只看作业</button>
+        <button type="button" class="chip" data-kind="exam">只看考试</button>
+      </span>
+      <select id="courseFilter" aria-label="按课程筛选">
+        <option value="all">全部课程</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ===== List ===== -->
+  <section id="list" aria-label="作业与考试列表"></section>
+  <p id="emptyState" class="empty" hidden>这里还没有任务。点右下角「+ 添加」，接下你的第一个任务🥷</p>
+
+  <footer class="footer">
+    <p>数据只保存在你自己的浏览器（localStorage），换设备不会同步。</p>
+    <p>个人学习作品，与 LEGO、NINJAGO 及其权利方无关联。</p>
+  </footer>
+</main>
+
+<button id="fab" type="button" class="fab">🔥 + 添加</button>
+
+<!-- ===== Add / edit dialog ===== -->
+<div id="dialogBackdrop" class="backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle">添加作业 / 考试</h2>
+      <button id="dialogClose" type="button" class="icon-btn" aria-label="关闭">✕</button>
+    </div>
+    <form id="itemForm">
+      <div class="kind-toggle" role="group" aria-label="类型">
+        <button type="button" id="kindHomework" class="kind-btn is-active">✦ 作业</button>
+        <button type="button" id="kindExam" class="kind-btn">🗡 考试</button>
+      </div>
+
+      <label class="field">
+        <span>课程</span>
+        <input id="fCourse" type="text" placeholder="比如：高等数学" list="courseList" autocomplete="off" required>
+      </label>
+
+      <label class="field">
+        <span id="fTitleLabel">作业名称</span>
+        <input id="fTitle" type="text" placeholder="比如：第三章习题 1–10" autocomplete="off" required>
+      </label>
+
+      <div class="field">
+        <span>截止时间（北京时间）</span>
+        <label class="check-row">
+          <input id="fTbd" type="checkbox"> 截止时间待定（老师还没说）
+        </label>
+        <div class="chip-row" id="dueChips">
+          <button type="button" class="chip" data-due="tonight">今晚 23:59</button>
+          <button type="button" class="chip" data-due="tomorrowNight">明晚 23:59</button>
+          <button type="button" class="chip" data-due="sunday">本周日</button>
+          <button type="button" class="chip" data-due="week">一周后</button>
+        </div>
+        <input id="fDue" type="datetime-local" aria-label="截止时间">
+      </div>
+
+      <div class="field">
+        <span>优先级</span>
+        <div class="priority-row" id="priorityRow" role="group" aria-label="优先级">
+          <button type="button" class="priority-btn" data-priority="high">高</button>
+          <button type="button" class="priority-btn" data-priority="mediumHigh">中高</button>
+          <button type="button" class="priority-btn is-active" data-priority="normal">中</button>
+          <button type="button" class="priority-btn" data-priority="low">低</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>提交方式 / 平台（可选）</span>
+        <input id="fSubmitVia" type="text" placeholder="比如：学习通 / 邮箱 / 纸质交老师" list="submitList" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>具体要求 / 备注（可选）</span>
+        <textarea id="fNote" rows="3" placeholder="比如：手写拍照上传，范围前五章"></textarea>
+      </label>
+
+      <button type="submit" id="formSubmit" class="btn btn-red btn-block">🔥 钉上看板</button>
+    </form>
+  </div>
+</div>
+
+<datalist id="courseList"></datalist>
+<datalist id="submitList">
+  <option value="学习通"></option>
+  <option value="雨课堂"></option>
+  <option value="课堂派"></option>
+  <option value="邮箱"></option>
+  <option value="纸质交老师"></option>
+  <option value="现场提交"></option>
+</datalist>
+
+<script src="app.js"></script>
+</body>
+</html>
